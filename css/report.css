@@ -1,4 +1,4 @@
-/* CorpusLab report: always light, like paper. Used for the in-app preview and inside the downloaded report. */
+/* JB Corpus report: always light, like paper. Used for the in-app preview and inside the downloaded report. */
 .report {
   --border: #e8dee2; --text: #1c1a1b; --text-2: #645a5e; --soft: #f3edef; --brand: #9a2346; --brand-soft: #f7e5eb;
   --ok: #0a7a2f; --warn: #a35200; --bad: #b3261e; --surface: #fff; --surface-2: #f3edef;
@@ -80,7 +80,7 @@
   .report .tile, .report .plain-words, .report .chart-box { break-inside: avoid; }
 }
 
-/* CorpusLab parts in the report */
+/* JB Corpus parts in the report */
 .report .div-chart { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 22px; }
 .report .div-title { font-weight: 700; font-size: .88rem; margin: 6px 0 4px; }
 .report .kwic { font-size: .84rem; }

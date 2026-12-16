@@ -1,4 +1,4 @@
-/* CorpusLab app: screens, saving and reports. The maths lives in corpus.js, the examples in templates.js. */
+/* JB Corpus app: screens, saving and reports. The maths lives in corpus.js, the examples in templates.js. */
 (function () {
   'use strict';
 
@@ -573,13 +573,13 @@
   }
   function renderHome() {
     current.d = null;
-    document.title = 'CorpusLab';
+    document.title = 'JB Corpus';
     var list = items.slice().sort(function (a, b) { return a.updated < b.updated ? 1 : -1; }), html = [];
     html.push('<section class="hero"><h1>Read thousands of words at once, and see what a writer really does.</h1>' +
       '<p>Count words and phrases, read every use of a word in context, find the words that keep each other company, compare two sets of texts to find their keywords, measure sentence length and reading level, and see which texts are alike in style. For literature, essays, speeches, adverts and reviews.</p>' +
       '<div class="hero-actions"><button type="button" class="primary" data-act="new" data-t="custom">New corpus study</button>' +
       '<button type="button" class="secondary" data-act="import">Open a study file</button></div></section>');
-    html.push('<section class="install-banner" id="install-banner" hidden><div><strong>Install CorpusLab</strong><p>Add it to your home screen. It works without internet, in class too.</p></div><button type="button" class="primary" id="install-main">Install app</button></section>');
+    html.push('<section class="install-banner" id="install-banner" hidden><div><strong>Install JB Corpus</strong><p>Add it to your home screen. It works without internet, in class too.</p></div><button type="button" class="primary" id="install-main">Install app</button></section>');
     if (list.length) {
       html.push('<h2 class="section-title">Your studies</h2><ul class="decision-list">');
       list.forEach(function (d) {
@@ -592,23 +592,23 @@
     D.TEMPLATES.forEach(function (t) {
       html.push('<li><button type="button" class="template" data-act="new" data-t="' + t.id + '"><span class="t-mark" aria-hidden="true">' + esc(t.mark) + '</span><strong>' + esc(t.title) + '</strong><span class="muted small">' + esc(t.blurb) + '</span></button></li>');
     });
-    html.push('</ul><p class="footnote">Your texts are kept on this device only. Nothing is sent anywhere. The novels and speeches are in the public domain; the essays, job adverts and reviews are invented samples. <a href="#/about">How CorpusLab works</a></p>');
+    html.push('</ul><p class="footnote">Your texts are kept on this device only. Nothing is sent anywhere. The novels and speeches are in the public domain; the essays, job adverts and reviews are invented samples. <a href="#/about">How JB Corpus works</a></p>');
     main.innerHTML = html.join('');
     refreshInstall();
   }
   function renderAbout() {
     current.d = null;
-    document.title = 'How it works · CorpusLab';
-    main.innerHTML = '<article class="prose"><p><a href="#/" class="back">← All studies</a></p><h1>How CorpusLab works</h1>' +
+    document.title = 'How it works · JB Corpus';
+    main.innerHTML = '<article class="prose"><p><a href="#/" class="back">← All studies</a></p><h1>How JB Corpus works</h1>' +
       '<h2>Words and sentences</h2><p>A word is a run of letters, with apostrophes and hyphens inside it kept (“don’t”, “self-discipline”) and short abbreviations such as “B.Tech” kept whole. Numbers are left out unless you choose to count them. Capitals are treated as the same word unless you turn that off. A sentence ends at a full stop, question mark or exclamation mark followed by a space, or at a blank line; common abbreviations (Mr., Dr., St., e.g.) and initials do not end a sentence.</p>' +
       '<h2>Reading level</h2><p>Syllables are counted by a standard rule of thumb for English spelling. Flesch reading ease = 206.835 − 1.015 × (words ÷ sentences) − 84.6 × (syllables ÷ words); Flesch–Kincaid grade = 0.39 × (words ÷ sentences) + 11.8 × (syllables ÷ words) − 15.59; Gunning fog = 0.4 × (words ÷ sentences + 100 × words of three or more syllables ÷ words); SMOG = 1.043 × √(words of three or more syllables × 30 ÷ sentences) + 3.1291; Coleman–Liau = 0.0588 × letters per 100 words − 0.296 × sentences per 100 words − 15.8; automated readability index = 4.71 × letters per word + 0.5 × words per sentence − 21.43. These formulas were made for modern English prose, so treat them as a guide for older texts and for poetry.</p>' +
-      '<h2>Vocabulary</h2><p>The type–token ratio is different words ÷ running words. It falls as a text gets longer, so CorpusLab also gives the standardised ratio: the average over every block of 100 running words. Hapax legomena are words used only once. Yule’s K = 10,000 × (Σ m² Vm − N) ÷ N², where Vm is the number of words used m times; it hardly depends on text length, and lower means a richer vocabulary. Content words are all words outside a list of about 250 common function words.</p>' +
+      '<h2>Vocabulary</h2><p>The type–token ratio is different words ÷ running words. It falls as a text gets longer, so JB Corpus also gives the standardised ratio: the average over every block of 100 running words. Hapax legomena are words used only once. Yule’s K = 10,000 × (Σ m² Vm − N) ÷ N², where Vm is the number of words used m times; it hardly depends on text length, and lower means a richer vocabulary. Content words are all words outside a list of about 250 common function words.</p>' +
       '<h2>Concordance</h2><p>Every use of the word or phrase is shown with the words around it (keyword in context). Lines can be sorted by the word just before or after, which brings out patterns. * stands for any letters and ? for one letter. The plot shows where in each text the word comes.</p>' +
-      '<h2>Collocates</h2><p>For each word within the window around the search word, CorpusLab counts how often the two come together (O) and how often they would by chance (E = frequency of the search word × frequency of the other word × window size ÷ words in the corpus). MI = log₂(O ÷ E); t-score = (O − E) ÷ √O; logDice = 14 + log₂(2O ÷ (f₁ + f₂)), from Rychlý (2008); log-likelihood from the 2 × 2 table of together and apart.</p>' +
+      '<h2>Collocates</h2><p>For each word within the window around the search word, JB Corpus counts how often the two come together (O) and how often they would by chance (E = frequency of the search word × frequency of the other word × window size ÷ words in the corpus). MI = log₂(O ÷ E); t-score = (O − E) ÷ √O; logDice = 14 + log₂(2O ÷ (f₁ + f₂)), from Rychlý (2008); log-likelihood from the 2 × 2 table of together and apart.</p>' +
       '<h2>Keywords</h2><p>Each word’s frequency in one set of texts is compared with another. The log-likelihood G² = 2 Σ O ln(O ÷ E), as used by Rayson and Garside (2000), tests whether the difference could be chance: above 3.84 is significant at p &lt; 0.05, 6.63 at p &lt; 0.01, 10.83 at p &lt; 0.001 and 15.13 at p &lt; 0.0001. The log ratio (Hardie 2014) is log₂ of the ratio of the two relative frequencies, so +1 means twice as common; a zero is replaced by 0.5. A word is marked as a name when it nearly always has a capital letter in mid-sentence.</p>' +
-      '<h2>Similarity</h2><p>Style: Burrows’ Delta, used in authorship studies. The relative frequencies of the most common words in all the texts are turned into z-scores, and the distance between two texts is the mean absolute difference of their z-scores. Smaller means closer in style. Content: cosine similarity of the counts of content words, from 0 (nothing shared) to 1 (the same mix). Model answer: the key terms are the content words used at least twice in the chosen text (up to 25); CorpusLab shows what share of them each other text uses.</p>' +
-      '<h2>Example texts</h2><p>The novels are from Project Gutenberg (Pride and Prejudice, Persuasion, Great Expectations and Oliver Twist; opening chapters only, to keep the app small) and are in the public domain. The inaugural addresses are from the C-SPAN corpus as distributed with the Natural Language Toolkit; they are works of the United States government and in the public domain. The student essays, model answer, job adverts and customer reviews were written for CorpusLab and do not describe real people, companies or products.</p>' +
-      '<p class="muted">CorpusLab counts words; it does not understand them. Read the lines behind any number before you draw a conclusion.</p></article>';
+      '<h2>Similarity</h2><p>Style: Burrows’ Delta, used in authorship studies. The relative frequencies of the most common words in all the texts are turned into z-scores, and the distance between two texts is the mean absolute difference of their z-scores. Smaller means closer in style. Content: cosine similarity of the counts of content words, from 0 (nothing shared) to 1 (the same mix). Model answer: the key terms are the content words used at least twice in the chosen text (up to 25); JB Corpus shows what share of them each other text uses.</p>' +
+      '<h2>Example texts</h2><p>The novels are from Project Gutenberg (Pride and Prejudice, Persuasion, Great Expectations and Oliver Twist; opening chapters only, to keep the app small) and are in the public domain. The inaugural addresses are from the C-SPAN corpus as distributed with the Natural Language Toolkit; they are works of the United States government and in the public domain. The student essays, model answer, job adverts and customer reviews were written for JB Corpus and do not describe real people, companies or products.</p>' +
+      '<p class="muted">JB Corpus counts words; it does not understand them. Read the lines behind any number before you draw a conclusion.</p></article>';
   }
   function itemHeader(d, step) {
     var tabs = STEPS.map(function (s, i) {
@@ -629,7 +629,7 @@
   }
   function renderItem(d, step) {
     current.d = d; current.step = step;
-    document.title = d.title + ' · CorpusLab';
+    document.title = d.title + ' · JB Corpus';
     main.innerHTML = itemHeader(d, step) + '<div id="step" class="step"></div>' + stepNav(d, step);
     renderStep();
     var act = main.querySelector('.tab.active');
@@ -808,7 +808,7 @@
   // Report
   function reportBody(d) {
     var parts = [];
-    parts.push('<header class="r-head"><p class="r-brand">CorpusLab report</p><h1>' + esc(d.title) + '</h1><p class="muted">' + esc(dateText(new Date().toISOString())) + ' · ' + esc(headline(d)) + '</p></header>');
+    parts.push('<header class="r-head"><p class="r-brand">JB Corpus report</p><h1>' + esc(d.title) + '</h1><p class="muted">' + esc(dateText(new Date().toISOString())) + ' · ' + esc(headline(d)) + '</p></header>');
     if (d.guide) parts.push('<p>' + esc(d.guide) + '</p>');
     var tl = '<div class="table-wrap"><table class="mini"><thead><tr><th>Group</th><th>Text</th><th class="num">Words</th></tr></thead><tbody>' +
       allItems(d).map(function (it) { return '<tr><td><span class="swatch ' + groupCls(it.group) + '"></span>' + esc(d[it.group].name) + '</td><td>' + esc(it.name) + '</td><td class="num">' + n0(it.a.words.length) + '</td></tr>'; }).join('') + '</tbody></table></div>';
@@ -841,14 +841,14 @@
       '<p class="small muted">Log-likelihood at p &lt; ' + d.keys.p + '; words used at least ' + times(d.keys.minFreq) + '. * p &lt; 0.05, ** p &lt; 0.01, *** p &lt; 0.001, **** p &lt; 0.0001.</p>') + '</section>');
     var s = simData(d);
     if (s.all.length >= 2) parts.push('<section><h2>Similarity</h2>' + plainBox(simWords(d, s)) + simBlocks(d, s, true) + '</section>');
-    parts.push('<footer class="r-foot"><p>Made with CorpusLab. Words are counted as runs of letters; readability by the Flesch, Flesch–Kincaid, Gunning fog, SMOG, Coleman–Liau and automated readability formulas; keywords by log-likelihood (Rayson and Garside 2000) and log ratio (Hardie 2014); collocations by MI, t-score, logDice and log-likelihood; style similarity by Burrows’ Delta. ' +
+    parts.push('<footer class="r-foot"><p>Made with JB Corpus. Words are counted as runs of letters; readability by the Flesch, Flesch–Kincaid, Gunning fog, SMOG, Coleman–Liau and automated readability formulas; keywords by log-likelihood (Rayson and Garside 2000) and log ratio (Hardie 2014); collocations by MI, t-score, logDice and log-likelihood; style similarity by Burrows’ Delta. ' +
       (d.example ? 'The example texts are public-domain works (novels from Project Gutenberg, US inaugural addresses) or invented samples (essays, job adverts, reviews). ' : '') + 'Counts describe the words, not their meaning: read the lines behind a number before drawing a conclusion.</p></footer>');
     return '<article class="report">' + parts.join('') + '</article>';
   }
   STEP_FN.report = function (d) {
     return '<div class="btn-row report-actions"><button type="button" class="primary" data-act="report-download">Download report</button><button type="button" class="secondary" data-act="print">Print or save as PDF</button>' +
       '<button type="button" class="secondary" data-act="csv">Download tables (CSV)</button><button type="button" class="secondary" data-act="export">Save study as a file</button></div>' +
-      '<p class="small muted">The report is a web page you can open on any device, email or print. It uses the searches and settings you chose on each tab. The CSV opens in Excel or Google Sheets. The study file, with all the texts, opens again in CorpusLab.</p>' + reportBody(d);
+      '<p class="small muted">The report is a web page you can open on any device, email or print. It uses the searches and settings you chose on each tab. The CSV opens in Excel or Google Sheets. The study file, with all the texts, opens again in JB Corpus.</p>' + reportBody(d);
   };
   var reportCss = null;
   function getReportCss() {
@@ -880,7 +880,7 @@
     return rows;
   }
   function csvAll(d) {
-    var rows = [['CorpusLab', d.title], []];
+    var rows = [['JB Corpus', d.title], []];
     var sd = styleData(d);
     rows.push(['Style'], ['Text', 'Group', 'Words', 'Different words', 'Sentences', 'Words a sentence', 'Letters a word', 'Long words %', 'Different words in each 100', 'Content words %', 'Flesch reading ease', 'Flesch-Kincaid grade', 'Gunning fog', 'SMOG', 'Coleman-Liau', 'ARI', "Yule's K"]);
     function srow(name, g, s) { rows.push([name, g, s.tokens, s.types, s.sentences, s.sentMean.toFixed(2), s.wordLen.toFixed(2), (s.longPct * 100).toFixed(1), isFinite(s.sttr) ? (s.sttr * 100).toFixed(1) : '', (s.density * 100).toFixed(1), s.fre.toFixed(1), s.fk.toFixed(1), s.fog.toFixed(1), s.smog.toFixed(1), s.cli.toFixed(1), s.ari.toFixed(1), s.yule.toFixed(1)]); }
@@ -920,10 +920,10 @@
       if (!tx) return;
       var room = MAX_CHARS - totalChars(d) + tx.text.length;
       tx.text = t.value.slice(0, Math.max(0, room)); tx.v = (tx.v || 0) + 1;
-      if (t.value.length > room) toast('That is more text than CorpusLab can keep in one study. The end was cut.');
+      if (t.value.length > room) toast('That is more text than JB Corpus can keep in one study. The end was cut.');
       touch(d); renderStep(); return;
     } else val = t.value;
-    if (path === 'title') { d.title = String(val).slice(0, 120) || 'Corpus study'; document.title = d.title + ' · CorpusLab'; touch(d); return; }
+    if (path === 'title') { d.title = String(val).slice(0, 120) || 'Corpus study'; document.title = d.title + ' · JB Corpus'; touch(d); return; }
     setPath(d, path, val);
     if (path === 'opt.lower' || path === 'opt.numbers') cache = {};
     touch(d);
@@ -961,7 +961,7 @@
       btn.disabled = true;
       if (t.id !== 'custom') toast('Loading the texts…');
       fromTemplate(t).then(function (nd) { items.push(nd); save(); document.getElementById('toast').hidden = true; go('#/s/' + nd.id + '/texts'); })
-        .catch(function () { btn.disabled = false; toast('The example texts could not be loaded. Open CorpusLab once with internet so it can keep them.'); });
+        .catch(function () { btn.disabled = false; toast('The example texts could not be loaded. Open JB Corpus once with internet so it can keep them.'); });
     } else if (act === 'import') document.getElementById('import-file').click();
     else if (act === 'delete') {
       var id = btn.getAttribute('data-id'), it = find(id);
@@ -1002,7 +1002,7 @@
     } else if (act === 'print') window.print();
     else if (act === 'report-download' && d) {
       getReportCss().then(function (css) {
-        var html = '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>' + esc(d.title) + ' · CorpusLab report</title><style>' + css + '</style></head><body>' + reportBody(d) + '</body></html>';
+        var html = '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>' + esc(d.title) + ' · JB Corpus report</title><style>' + css + '</style></head><body>' + reportBody(d) + '</body></html>';
         download(slug(d.title) + '-report.html', html, 'text/html');
       }).catch(function () { toast('The report could not be made. Try again.'); });
     }
@@ -1040,7 +1040,7 @@
     var file = e.target.files && e.target.files[0];
     e.target.value = '';
     if (!file) return;
-    if (file.size > 8e6) { toast('That file is too large to be a CorpusLab study.'); return; }
+    if (file.size > 8e6) { toast('That file is too large to be a JB Corpus study.'); return; }
     var reader = new FileReader();
     reader.onload = function () {
       try {
@@ -1050,7 +1050,7 @@
         if (!d) throw new Error('bad');
         if (find(d.id)) d.id = uid();
         items.push(d); save(); toast('Opened “' + d.title + '”.'); go('#/s/' + d.id + '/texts');
-      } catch (err) { toast('That file is not a CorpusLab study.'); }
+      } catch (err) { toast('That file is not a JB Corpus study.'); }
     };
     reader.readAsText(file);
   });

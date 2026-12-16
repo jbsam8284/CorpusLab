@@ -1,4 +1,4 @@
-/* CorpusLab charts: plain SVG and HTML, no chart library. Colours come from the CSS variables, so they follow light and dark themes. */
+/* JB Corpus charts: plain SVG and HTML, no chart library. Colours come from the CSS variables, so they follow light and dark themes. */
 (function (root) {
   'use strict';
 

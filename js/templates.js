@@ -1,4 +1,4 @@
-/* CorpusLab ready-made examples. Novels and speeches are public-domain texts; essays, job adverts and reviews are invented samples written for CorpusLab. */
+/* JB Corpus ready-made examples. Novels and speeches are public-domain texts; essays, job adverts and reviews are invented samples written for JB Corpus. */
 (function (root) {
   'use strict';
 

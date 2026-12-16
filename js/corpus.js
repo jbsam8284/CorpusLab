@@ -1,4 +1,4 @@
-/* CorpusLab maths: tokens, sentences, readability, word lists, concordance, collocations, keyness and similarity.
+/* JB Corpus maths: tokens, sentences, readability, word lists, concordance, collocations, keyness and similarity.
    No page code here, so it can be tested on its own with Node. */
 (function (root) {
   'use strict';
