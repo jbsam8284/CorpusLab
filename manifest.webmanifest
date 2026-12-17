@@ -2,7 +2,7 @@
   "name": "JB Corpus",
   "short_name": "JB Corpus",
   "description": "Word lists, concordances, collocations, keywords, readability and style comparison for any texts, in your browser.",
-  "id": "./",
+  "id": "/CorpusLab/",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
